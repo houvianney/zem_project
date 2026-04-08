@@ -6,8 +6,12 @@ $q = trim($_GET['q'] ?? '');
 $params = [];
 $where = '';
 if ($q !== '') {
-    $where = " WHERE immatriculation LIKE :q OR marque LIKE :q OR annee LIKE :q";
-    $params = [':q' => "%$q%"]; 
+    $where = " WHERE immatriculation LIKE :q1 OR marque LIKE :q2 OR annee LIKE :q3";
+    $params = [
+        ':q1' => "%$q%",
+        ':q2' => "%$q%",
+        ':q3' => "%$q%",
+    ]; 
 }
 
 $sql = "SELECT * FROM motos" . $where . " ORDER BY moto_id DESC";

@@ -6,8 +6,14 @@ $q = trim($_GET['q'] ?? '');
 $params = [];
 $where = '';
 if ($q !== '') {
-    $where = " WHERE c.nom LIKE :q OR c.prenoms LIKE :q OR c.zone LIKE :q OR c.statut LIKE :q OR c.numero_gilet LIKE :q";
-    $params = [':q' => "%$q%"];
+    $where = " WHERE c.nom LIKE :q1 OR c.prenoms LIKE :q2 OR c.zone LIKE :q3 OR c.statut LIKE :q4 OR c.numero_gilet LIKE :q5";
+    $params = [
+        ':q1' => "%$q%",
+        ':q2' => "%$q%",
+        ':q3' => "%$q%",
+        ':q4' => "%$q%",
+        ':q5' => "%$q%",
+    ];
 }
 
 $sql = "SELECT c.*,

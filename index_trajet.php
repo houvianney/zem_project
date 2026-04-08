@@ -6,8 +6,12 @@ $q = trim($_GET['q'] ?? '');
 $params = [];
 $where = '';
 if ($q !== '') {
-    $where = " WHERE depart LIKE :q OR arrivee LIKE :q OR tarif LIKE :q";
-    $params = [':q' => "%$q%"]; 
+    $where = " WHERE depart LIKE :q1 OR arrivee LIKE :q2 OR tarif LIKE :q3";
+    $params = [
+        ':q1' => "%$q%",
+        ':q2' => "%$q%",
+        ':q3' => "%$q%",
+    ]; 
 }
 
 $sql = "SELECT * FROM trajets" . $where . " ORDER BY trajet_id DESC";
